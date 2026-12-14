@@ -198,9 +198,10 @@ export function createLobby(canvas,direction,cards,hint){
  let destination=-1, nearby=-1, selected=-1
  let path=[]
  function updateHint(){
-   if(selected>=0)hint.textContent=missions[selected].label+' 선택 완료'
+   const launch=i=>missions[i].url?' · E 키로 시뮬레이션 시작':' · 시뮬레이션 준비 중'
+   if(selected>=0)hint.textContent=missions[selected].label+' 선택 완료'+launch(selected)
    else if(destination>=0)hint.textContent=missions[destination].label+' 카드로 이동 중'
-   else if(nearby>=0)hint.textContent=missions[nearby].label+' 선택 · E 또는 Enter'
+   else if(nearby>=0)hint.textContent=missions[nearby].label+(missions[nearby].url?launch(nearby):' 선택 · E 또는 Enter'+launch(nearby))
    else hint.textContent='WASD 또는 방향키로 이동하거나 칠판 카드를 클릭하세요'
    cards.forEach((button,i)=>{
      button.classList.toggle('is-nearby',i===nearby)
@@ -295,5 +296,5 @@ export function createLobby(canvas,direction,cards,hint){
    for(const {arm,leg,s} of limbs){leg.rotation.x=wave*s*.48;arm.rotation.x=-wave*s*.46}
    body.position.y=.008+Math.abs(wave)*.037;r.render(scene,camera)
  })
- return {walkTo,selectNearby,cancelWalk}
+ return {walkTo,selectNearby,cancelWalk,nearbyIndex:()=>nearby}
 }

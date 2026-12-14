@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {clear,move,furniture} from '../src/movement.js'
-import {missions} from '../src/missions.js'
+import {missions,simulationUrl} from '../src/missions.js'
 test('mission selection follows the requested order',()=>{
  assert.deepEqual(missions.map(m=>m.label),['화재','소화기','지진','홍수'])
  assert.equal(new Set(missions.map(m=>m.id)).size,4)
@@ -31,4 +31,11 @@ test('the student can cross the cleared space in front of the desks',()=>{
    for(let i=0;i<94;i++)assert.ok(move(p,1,0,.04))
    assert.ok(p.x>5)
  }
+})
+test('E key simulation links: fire, earthquake and flood only',()=>{
+ assert.equal(simulationUrl(0),'https://starturtle2.github.io/fire-escape/')
+ assert.equal(simulationUrl(1),null)
+ assert.equal(simulationUrl(2),'https://hixbox-earthquake.zipgajabb.chatgpt.site')
+ assert.equal(simulationUrl(3),'https://yugyeong050913.github.io/HIXBOX-flood/')
+ assert.equal(simulationUrl(-1),null)
 })
