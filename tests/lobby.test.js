@@ -32,9 +32,9 @@ test('the student can cross the cleared space in front of the desks',()=>{
    assert.ok(p.x>5)
  }
 })
-test('E key simulation links: fire, earthquake and flood only',()=>{
+test('E key simulation links for all four zones',()=>{
  assert.equal(simulationUrl(0),'https://starturtle2.github.io/fire-escape/')
- assert.equal(simulationUrl(1),null)
+ assert.equal(simulationUrl(1),'https://parksarang0807-coder.github.io/react-web-deploy/')
  assert.equal(simulationUrl(2),'https://hixbox-earthquake.zipgajabb.chatgpt.site')
  assert.equal(simulationUrl(3),'https://yugyeong050913.github.io/HIXBOX-flood/')
  assert.equal(simulationUrl(-1),null)
